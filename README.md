@@ -24,6 +24,12 @@ Both use the same room and the same three goals, so the results can be compared.
 
 ---
 
+<p align="center"><img src="docs/nav2_furnished_room.gif" alt="Nav2 driving a small robot to three goals in a furnished room, replayed from a pose log" width="70%"/></p>
+<p align="center"><sub>Nav2 driving the robot to three goals in MuJoCo, replayed in a furnished room. Faster than real time; the green discs are the goals.</sub></p>
+
+<p align="center"><img src="docs/nav2_map_view.gif" alt="Map view of the same run: walls, the driven trail and three goals turning green" width="50%"/></p>
+<p align="center"><sub>The same run on the map. The blue line is where the robot drove, not the planned path.</sub></p>
+
 ## 1. Status
 
 | Part | State |
