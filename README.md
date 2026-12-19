@@ -110,6 +110,8 @@ How far to trust it:
 
 ## 6. Assets and licences
 
+The code is MIT licensed (`LICENSE`). Every asset, its source and its licence is listed in [ASSETS.md](ASSETS.md).
+
 - Furniture models and floor textures (used by `dress_room.py`): CC0 from [Poly Haven](https://polyhaven.com): Wooden Table 01, School Desk 01, Shelf 01, Metal Office Desk, Drawer Cabinet, Laminate Floor 02. Files are not stored here; `dress_room.py` reads them from `~/isaac_demos/scenes/`.
 - Robot body in the render: MiR100 base mesh, BSD-3-Clause, Copyright (c) 2018 DFKI GmbH, from [DFKI-NI/mir_robot](https://github.com/DFKI-NI/mir_robot).
 - Isaac rooms and the Jetbot are loaded at run time from NVIDIA's Isaac asset server under NVIDIA's own asset licence. They are not copied here.
