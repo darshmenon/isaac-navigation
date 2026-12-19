@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+out/
+MUJOCO_LOG.TXT
+replay_frames/

@@ -1,0 +1,50 @@
+"""Hero look for the scripted scenes: Isaac Lab's own clear-sky dome light (the one behind the nice Go2 frames) and a light matte floor
+instead of the blue dev grid. Off unless HERO_LOOK=1, so existing scenes are unchanged. HERO_LOOK=dark uses a dark floor, HERO_LOOK=outdoor a grass-coloured one under the same sky. HERO_LOOK=room, warehouse or office loads that indoor environment from NVIDIA's Isaac asset server.
+Use in a scene:  import hero_look; hero_look.apply(world)   (replaces world.scene.add_default_ground_plane())"""
+import os
+
+
+def apply(world, intensity=750.0, floor_rgb=(0.80, 0.80, 0.78)):
+    world.scene.add_default_ground_plane()
+    look = os.environ.get("HERO_LOOK", "0")
+    if look in ("room", "warehouse", "office"):  # a real indoor environment from NVIDIA's Isaac asset server instead of the plain floor
+        try:
+            from isaacsim.core.utils.nucleus import get_assets_root_path
+            from isaacsim.core.utils.stage import add_reference_to_stage
+            import omni.usd
+            from pxr import UsdGeom
+            suffix = {"room": "/Isaac/Environments/Simple_Room/simple_room.usd", "warehouse": "/Isaac/Environments/Simple_Warehouse/warehouse.usd",
+                      "office": "/Isaac/Environments/Office/office.usd"}[look]
+            stage = omni.usd.get_context().get_stage()
+            grid = stage.GetPrimAtPath("/World/defaultGroundPlane/Environment")
+            if grid and grid.IsValid():
+                UsdGeom.Imageable(grid).MakeInvisible()
+            add_reference_to_stage(usd_path=get_assets_root_path() + suffix, prim_path="/World/HeroEnv")
+            print(f"[hero_look] environment {look} added", flush=True)
+        except Exception as e:
+            print(f"[hero_look] environment not applied: {e}", flush=True)
+        return
+    if look not in ("1", "dark", "outdoor"):
+        return
+    if look == "dark":  # the first try (floor 0.10, sky 750) came out light grey: the sky overexposes a dark floor, so lower both
+        floor_rgb = (0.05, 0.05, 0.06); intensity = 220.0
+    if look == "outdoor":  # first try came out pale mint for the same reason
+        floor_rgb = (0.14, 0.28, 0.09); intensity = 420.0
+    try:
+        import numpy as np
+        import omni.usd
+        from isaacsim.core.api.objects import VisualCuboid
+        from isaacsim.core.utils.nucleus import get_assets_root_path
+        from pxr import Gf, UsdGeom, UsdLux
+        stage = omni.usd.get_context().get_stage()
+        env = stage.GetPrimAtPath("/World/defaultGroundPlane/Environment")   # the grid look
+        if env and env.IsValid():
+            UsdGeom.Imageable(env).MakeInvisible()
+        sky = UsdLux.DomeLight.Define(stage, "/World/HeroSky")
+        sky.CreateIntensityAttr(float(intensity))
+        sky.CreateTextureFileAttr(get_assets_root_path() + "/Isaac/Materials/Textures/Skies/PolyHaven/kloofendal_43d_clear_puresky_4k.hdr")
+        world.scene.add(VisualCuboid(prim_path="/World/HeroFloor", name="hero_floor", position=np.array([0.0, 0.0, -0.006]),
+                                     scale=np.array([60.0, 60.0, 0.01]), color=np.array(floor_rgb)))
+        print("[hero_look] sky + floor applied", flush=True)
+    except Exception as e:
+        print(f"[hero_look] not applied: {e}", flush=True)
