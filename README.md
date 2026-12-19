@@ -94,6 +94,17 @@ One room, one robot, three goals, one run per row.
 
 Media in `media/`: `nav2_furnished_room.mp4` (the replayed run in the furnished room, 43 s), `nav2_topdown_map.mp4` (map view of the same run) and `nav2_mujoco_short.mp4` (the plain room). All are faster than real time and show the green goal discs.
 
+### TidyBot: Nav2 to the table, then a scripted arm pick and place (MuJoCo)
+
+<p align="center"><img src="docs/tidybot_nav2_pick_place.gif" alt="TidyBot base drives around a crate with Nav2, stops on the green mark, and the arm picks a red cube and places it on a table in MuJoCo" width="70%"/></p>
+
+One saved run (`tidybot_nav2/`). Nav2 planned around a crate and the base reached its goal in 26.5 simulated seconds, stopping about 8 cm from the goal point. The arm then picked the cube and set it down at (0.992, 0.219), inside the 6 cm tolerance. Read it with care:
+
+- After Nav2 stops, the bridge eases the base to the exact pick pose in 1.5 s. Without that trim the cube was not grasped, so the base trim is not Nav2.
+- The base takes forward speed and turn rate, so Nav2 treats the holonomic base like a differential drive.
+- The lidar is simulated and the odometry is the true simulator pose. The arm is a scripted inverse kinematics routine, with no learned policy.
+- This is one clean run after many reruns, not a statistical sample. The default DWB local planner stalled, so it uses Regulated Pure Pursuit.
+
 How far to trust it:
 
 - Odometry is the simulator's true pose, and there is no localisation (the map to odom link is fixed).
@@ -115,6 +126,10 @@ The code is MIT licensed (`LICENSE`). Every asset, its source and its licence is
 - Furniture models and floor textures (used by `dress_room.py`): CC0 from [Poly Haven](https://polyhaven.com): Wooden Table 01, School Desk 01, Shelf 01, Metal Office Desk, Drawer Cabinet, Laminate Floor 02. Files are not stored here; `dress_room.py` reads them from `~/isaac_demos/scenes/`.
 - Robot body in the render: MiR100 base mesh, BSD-3-Clause, Copyright (c) 2018 DFKI GmbH, from [DFKI-NI/mir_robot](https://github.com/DFKI-NI/mir_robot).
 - Isaac rooms and the Jetbot are loaded at run time from NVIDIA's Isaac asset server under NVIDIA's own asset licence. They are not copied here.
+
+![isaac-navigation architecture](docs/architecture.svg)
+
+![Nav2 data flow](docs/nav2_dataflow.svg)
 
 ## 7. Structure
 
