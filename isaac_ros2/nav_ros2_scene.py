@@ -36,7 +36,7 @@ nodes = [("tick", "omni.graph.action.OnPlaybackTick"), ("ctx", "isaacsim.ros2.br
 conn = [("tick.outputs:tick", "clock.inputs:execIn"), ("tick.outputs:tick", "twist.inputs:execIn"), ("tick.outputs:tick", "artic.inputs:execIn"), ("tick.outputs:tick", "odomc.inputs:execIn"), ("tick.outputs:tick", "rp.inputs:execIn"),
     ("simtime.outputs:simulationTime", "clock.inputs:timeStamp"), ("ctx.outputs:context", "clock.inputs:context"), ("ctx.outputs:context", "twist.inputs:context"),
     ("twist.outputs:execOut", "diff.inputs:execIn"), ("twist.outputs:linearVelocity", "diff.inputs:linearVelocity"), ("twist.outputs:angularVelocity", "diff.inputs:angularVelocity"),
-    ("diff.outputs:execOut", "artic.inputs:execIn"), ("diff.outputs:velocityCommand", "artic.inputs:velocityCommand"),
+    ("twist.outputs:execOut", "artic.inputs:execIn"), ("diff.outputs:velocityCommand", "artic.inputs:velocityCommand"),
     ("odomc.outputs:execOut", "odomp.inputs:execIn"), ("odomc.outputs:execOut", "tf.inputs:execIn"), ("simtime.outputs:simulationTime", "odomp.inputs:timeStamp"), ("simtime.outputs:simulationTime", "tf.inputs:timeStamp"),
     ("ctx.outputs:context", "odomp.inputs:context"), ("ctx.outputs:context", "tf.inputs:context"),
     ("odomc.outputs:angularVelocity", "odomp.inputs:angularVelocity"), ("odomc.outputs:linearVelocity", "odomp.inputs:linearVelocity"), ("odomc.outputs:orientation", "odomp.inputs:orientation"), ("odomc.outputs:position", "odomp.inputs:position"),

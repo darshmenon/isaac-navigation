@@ -7,7 +7,7 @@ from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 size = float(sys.argv[sys.argv.index("--size") + 1]) if "--size" in sys.argv else 6.0
 rclpy.init(); nav = BasicNavigator()
 def pose(x, y, yaw):
-    q = PoseStamped(); q.header.frame_id = "map"; q.header.stamp = nav.get_clock().now().to_msg(); q.pose.position.x = x; q.pose.position.y = y
+    q = PoseStamped(); q.header.frame_id = "map"; q.header.stamp = nav.get_clock().now().to_msg(); q.pose.position.x = float(x); q.pose.position.y = float(y)
     q.pose.orientation.z = math.sin(yaw / 2); q.pose.orientation.w = math.cos(yaw / 2); return q
 nav.waitUntilNav2Active(navigator="bt_navigator", localizer="slam_toolbox") if False else time.sleep(5)
 pts = [(size, 0, 0), (size, size, math.pi / 2), (0, size, math.pi), (0, 0, -math.pi / 2), (size, size, 0)]

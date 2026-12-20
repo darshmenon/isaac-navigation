@@ -15,4 +15,6 @@ walk(d)
 fp = d["controller_server"]["ros__parameters"]["FollowPath"]; fp["max_vel_x"] = 0.3; fp["max_speed_xy"] = 0.3; fp["max_vel_theta"] = 1.0; fp["min_speed_theta"] = 0.0
 d["bt_navigator"]["ros__parameters"]["odom_topic"] = "/odom"
 for c in ("local_costmap", "global_costmap"): d[c][c]["ros__parameters"]["robot_base_frame"] = "base_link"
+g = d["global_costmap"]["global_costmap"]["ros__parameters"]  # SLAM builds the map as the robot moves, so use a rolling window around the robot instead of a fixed static map
+g["rolling_window"] = True; g["width"] = 30; g["height"] = 30; g["resolution"] = 0.05; g["plugins"] = ["obstacle_layer", "inflation_layer"]; g["track_unknown_space"] = False
 yaml.safe_dump(d, open("nav2_params_isaac.yaml", "w")); print("written nav2_params_isaac.yaml")
