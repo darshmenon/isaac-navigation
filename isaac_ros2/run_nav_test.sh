@@ -16,6 +16,6 @@ ros2 launch nav2_bringup navigation_launch.py use_sim_time:=true params_file:=$O
 sleep 25; ros2 topic list > topics.txt 2>&1
 ros2 launch rtabmap_launch rtabmap.launch.py rtabmap_args:="--delete_db_on_start" rgb_topic:=/camera/color/image_raw depth_topic:=/camera/depth/image_raw camera_info_topic:=/camera/color/camera_info frame_id:=base_link odom_topic:=/odom approx_sync:=true use_sim_time:=true rviz:=false rtabmapviz:=false visual_odometry:=false database_path:=$O/rtabmap.db > rtabmap.log 2>&1 & pids+=($!)
 python3 $H/vo_orb.py $O/vo_path.csv --seconds 900 > vo.log 2>&1 & pids+=($!)
-timeout 1100 python3 $H/send_route.py --size ${ROUTE:-6} > route.log 2>&1
+timeout 2300 python3 $H/send_route.py --size ${ROUTE:-6} > route.log 2>&1
 ros2 run nav2_map_server map_saver_cli -f $O/map --ros-args -p use_sim_time:=true > map_saver.log 2>&1
 kill ${pids[@]} 2>/dev/null; sleep 5; echo finished

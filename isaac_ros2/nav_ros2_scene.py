@@ -31,11 +31,11 @@ world.reset()
 K = og.Controller.Keys
 nodes = [("tick", "omni.graph.action.OnPlaybackTick"), ("ctx", "isaacsim.ros2.bridge.ROS2Context"), ("simtime", "isaacsim.core.nodes.IsaacReadSimulationTime"), ("clock", "isaacsim.ros2.bridge.ROS2PublishClock"),
     ("twist", "isaacsim.ros2.bridge.ROS2SubscribeTwist"), ("diff", "isaacsim.robot.wheeled_robots.DifferentialController"), ("artic", "isaacsim.core.nodes.IsaacArticulationController"),
-    ("odomc", "isaacsim.core.nodes.IsaacComputeOdometry"), ("odomp", "isaacsim.ros2.bridge.ROS2PublishOdometry"), ("tf", "isaacsim.ros2.bridge.ROS2PublishRawTransformTree"),
+    ("bl", "omni.graph.nodes.BreakVector3"), ("ba", "omni.graph.nodes.BreakVector3"), ("odomc", "isaacsim.core.nodes.IsaacComputeOdometry"), ("odomp", "isaacsim.ros2.bridge.ROS2PublishOdometry"), ("tf", "isaacsim.ros2.bridge.ROS2PublishRawTransformTree"),
     ("rp", "isaacsim.core.nodes.IsaacCreateRenderProduct"), ("rgb", "isaacsim.ros2.bridge.ROS2CameraHelper"), ("depth", "isaacsim.ros2.bridge.ROS2CameraHelper"), ("info", "isaacsim.ros2.bridge.ROS2CameraHelper")]
 conn = [("tick.outputs:tick", "clock.inputs:execIn"), ("tick.outputs:tick", "twist.inputs:execIn"), ("tick.outputs:tick", "artic.inputs:execIn"), ("tick.outputs:tick", "odomc.inputs:execIn"), ("tick.outputs:tick", "rp.inputs:execIn"),
     ("simtime.outputs:simulationTime", "clock.inputs:timeStamp"), ("ctx.outputs:context", "clock.inputs:context"), ("ctx.outputs:context", "twist.inputs:context"),
-    ("twist.outputs:execOut", "diff.inputs:execIn"), ("twist.outputs:linearVelocity", "diff.inputs:linearVelocity"), ("twist.outputs:angularVelocity", "diff.inputs:angularVelocity"),
+    ("twist.outputs:execOut", "diff.inputs:execIn"), ("twist.outputs:linearVelocity", "bl.inputs:tuple"), ("twist.outputs:angularVelocity", "ba.inputs:tuple"), ("bl.outputs:x", "diff.inputs:linearVelocity"), ("ba.outputs:z", "diff.inputs:angularVelocity"),
     ("twist.outputs:execOut", "artic.inputs:execIn"), ("diff.outputs:velocityCommand", "artic.inputs:velocityCommand"),
     ("odomc.outputs:execOut", "odomp.inputs:execIn"), ("odomc.outputs:execOut", "tf.inputs:execIn"), ("simtime.outputs:simulationTime", "odomp.inputs:timeStamp"), ("simtime.outputs:simulationTime", "tf.inputs:timeStamp"),
     ("ctx.outputs:context", "odomp.inputs:context"), ("ctx.outputs:context", "tf.inputs:context"),
