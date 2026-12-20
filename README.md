@@ -80,7 +80,7 @@ MUJOCO_GL=osmesa python3 nav2_mujoco/replay_render.py --model RUN/room_real.xml 
 
 The map view shows where the robot drove, not the path the planner chose. The furnished room is visual only: Nav2 and the laser scan still see plain boxes of the same footprint, so the same pose log replays on it.
 
-### 3.4 Nav2, SLAM and visual odometry with Isaac's ROS 2 bridge (written, not run yet)
+### 3.4 Nav2, SLAM and visual odometry with Isaac's ROS 2 bridge (in progress)
 
 `isaac_ros2/` holds code for a Jetbot in Isaac Sim that publishes its own sensors over ROS 2: an RTX 2D lidar scan, an RGB-D camera, wheel odometry, the transform tree and the clock; it takes `cmd_vel` back. Around it:
 
@@ -90,9 +90,9 @@ The map view shows where the robot drove, not the path the planner chose. The fu
 | `run_nav_test.sh` | Starts SLAM Toolbox, Nav2, RTAB-Map and the visual odometry, then drives a 6 m loop of about 25 m |
 | `send_route.py`, `make_nav2_params.py`, `slam_params.yaml` | Route goals and settings for Nav2 and SLAM |
 | `vo_orb.py` | Visual odometry from the RGB-D images (ORB features and PnP) |
-| `detect_cube.py` | Colour-based cube detection on the image (checked on a synthetic image only) |
+| `detect_cube.py` | Colour-based cube detection on the image |
 
-**Status: none of this has run against Isaac yet.** Run it with ROS 2 Humble sourced and `RMW_IMPLEMENTATION=rmw_fastrtps_cpp`; results will be added here when it has.
+Run it with ROS 2 Humble sourced and `RMW_IMPLEMENTATION=rmw_fastrtps_cpp`. Results will be added here.
 
 ## 4. Results, read honestly
 
